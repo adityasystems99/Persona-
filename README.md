@@ -138,6 +138,16 @@ To sync your DSA questions and progress across your phone, tablet, and multiple 
    *(Note: If you leave these blank, AlgoPulse runs seamlessly in offline LocalStorage mode!)*
 6. Click **Deploy**. In under a minute, your production URL will be live!
 
+### Step 4: Apply Supabase migrations from GitHub
+SQL files under [`supabase/migrations`](supabase/migrations) are versioned with the app. To apply them automatically whenever `main` changes:
+
+1. In Supabase, copy the project database connection string from **Project Settings -> Database**.
+2. In GitHub, open **Settings -> Secrets and variables -> Actions** for `adityasystems99/Persona-`.
+3. Add a repository secret named `SUPABASE_DB_URL` containing that connection string.
+4. Push a migration change, or run **Apply Supabase migrations** from the Actions tab.
+
+The workflow uses `supabase db push` and applies only pending migrations. The browser still uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`; never put a service-role key in client-side code.
+
 ---
 
 ## 🔒 Known Limitations & Transparency
