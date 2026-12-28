@@ -105,7 +105,7 @@ export const INITIAL_SEMESTER_6_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
 ];
 
 export const DEFAULT_ACADEMIC_SETTINGS: AcademicSettings = {
-  semesterId: 'sem-5',
+  semesterId: 'sem-6',
   minimumAttendanceThreshold: 75,
   dailyStudyTargetMinutes: 180,
   revisionIntervals: [1, 3, 7, 14, 30],

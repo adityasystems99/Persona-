@@ -91,6 +91,29 @@ sort(events.begin(), events.end(), [](const Event& a, const Event& b) {
     completedDates: []
   },
   {
+    id: 'greedy-algorithms',
+    title: 'Greedy Algorithms',
+    category: 'Algorithms',
+    methods: ['Sort by a greedy choice', 'std::sort()', 'priority_queue'],
+    description: 'Build a solution by repeatedly choosing the best available local option. Prove that the choice preserves an optimal solution before relying on the greedy strategy.',
+    keyUseCases: 'Activity selection, interval scheduling, minimum platforms, and choosing the next smallest or largest item.',
+    codeExample: `// Select the maximum number of non-overlapping activities.
+sort(activities.begin(), activities.end(),
+     [](const Activity& a, const Activity& b) {
+         return a.end < b.end;
+     });
+
+int selected = 0;
+int lastEnd = INT_MIN;
+for (const auto& activity : activities) {
+    if (activity.start >= lastEnd) {
+        ++selected;
+        lastEnd = activity.end;
+    }
+}`,
+    completedDates: []
+  },
+  {
     id: 'binary-search',
     title: 'std::lower_bound & std::upper_bound',
     category: 'Algorithms',

@@ -55,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'academic-tracker',
       label: 'Academic Tracker',
       icon: <GraduationCap size={20} />,
-      badge: 'Sem 5',
+      badge: 'Sem 6',
     },
     {
       id: 'daily-plan',

@@ -144,9 +144,9 @@ SQL files under [`supabase/migrations`](supabase/migrations) are versioned with 
 1. In Supabase, copy the project database connection string from **Project Settings -> Database**.
 2. In GitHub, open **Settings -> Secrets and variables -> Actions** for `adityasystems99/Persona-`.
 3. Add a repository secret named `SUPABASE_DB_URL` containing that connection string.
-4. Push a migration change, or run **Apply Supabase migrations** from the Actions tab.
+4. Push a migration change, or run **Apply Supabase migrations** from the Actions tab using **Run workflow**.
 
-The workflow uses `supabase db push` and applies only pending migrations. The browser still uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`; never put a service-role key in client-side code.
+The workflow checks that `SUPABASE_DB_URL` is configured before attempting `supabase db push`, which applies pending migrations. To enable app sign-in and cloud sync, also add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the Vercel project environment, redeploy, then use **Local Orbit** in the app to create an account or sign in. The database connection string is server-side only; never put it or a service-role key in client-side code.
 
 ---
 

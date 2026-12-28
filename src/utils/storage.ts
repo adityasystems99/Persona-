@@ -136,7 +136,20 @@ export const saveStoredSTLState = (state: STLPracticeState): void => {
 export const loadStoredSTLTopics = (): STLTopicItem[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.STL_TOPICS);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const storedTopics: unknown = JSON.parse(raw);
+      if (Array.isArray(storedTopics)) {
+        const savedIds = new Set(
+          storedTopics
+            .filter((topic): topic is STLTopicItem => topic && typeof topic.id === 'string')
+            .map((topic) => topic.id)
+        );
+        return [
+          ...storedTopics as STLTopicItem[],
+          ...INITIAL_STL_TOPICS.filter((topic) => !savedIds.has(topic.id)),
+        ];
+      }
+    }
   } catch (e) {
     console.error('Error loading STL topics', e);
   }

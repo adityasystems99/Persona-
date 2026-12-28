@@ -6,6 +6,7 @@ on:
     paths:
       - 'supabase/migrations/**'
       - '.github/workflows/supabase-migrations.yml'
+  workflow_dispatch:
 
 jobs:
   migrate:
@@ -15,6 +16,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Validate database connection secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Missing SUPABASE_DB_URL. Add the Supabase database connection string in repository Settings > Secrets and variables > Actions, then run this workflow again."
+            exit 1
+          fi
 
       - name: Install Supabase CLI
         uses: supabase/setup-cli@v1

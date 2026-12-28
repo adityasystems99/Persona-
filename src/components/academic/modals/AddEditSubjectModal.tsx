@@ -37,6 +37,10 @@ export const AddEditSubjectModal: React.FC<AddEditSubjectModalProps> = ({
   const [syllabusUrl, setSyllabusUrl] = useState('');
   const [semesterId, setSemesterId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const defaultSemesterId =
+    semesters.find((semester) => semester.semesterNumber === 6)?.id ||
+    semesters[0]?.id ||
+    'sem-6';
 
   useEffect(() => {
     if (subject) {
@@ -58,9 +62,9 @@ export const AddEditSubjectModal: React.FC<AddEditSubjectModalProps> = ({
       setTargetScore(85);
       setDescription('');
       setSyllabusUrl('');
-      setSemesterId(semesters[0]?.id || 'sem_5');
+      setSemesterId(defaultSemesterId);
     }
-  }, [subject, semesters, isOpen]);
+  }, [subject, semesters, isOpen, defaultSemesterId]);
 
   if (!isOpen) return null;
 
@@ -80,11 +84,11 @@ export const AddEditSubjectModal: React.FC<AddEditSubjectModalProps> = ({
           targetScore: Number(targetScore),
           description: description.trim() || undefined,
           syllabusUrl: syllabusUrl.trim() || undefined,
-          semesterId: semesterId || 'sem_5',
+          semesterId: semesterId || defaultSemesterId,
         });
       } else {
         await addSubject({
-          semesterId: semesterId || 'sem_5',
+          semesterId: semesterId || defaultSemesterId,
           code: code.trim().toUpperCase(),
           name: name.trim(),
           credits: Number(credits),

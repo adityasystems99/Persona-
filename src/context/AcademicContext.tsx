@@ -99,22 +99,55 @@ const setLocal = <T,>(key: string, val: T): void => {
   }
 };
 
+const LEGACY_SEEDED_SUBJECT_IDS = [
+  'sub-daa',
+  'sub-cn',
+  'sub-se',
+  'sub-ee',
+  'sub-dos',
+  'sub-dmdw',
+];
+
+const isLegacySemesterId = (id: string): boolean =>
+  id === 'sem-5' || id === 'sem_5' || id.endsWith('_sem_5');
+
+const isLegacySeedSubject = (subject: AcademicSubject): boolean =>
+  isLegacySemesterId(subject.semesterId) &&
+  LEGACY_SEEDED_SUBJECT_IDS.some(
+    (id) => subject.id === id || subject.id.endsWith(`_${id}`)
+  );
+
 const getInitialSemesters = (): AcademicSemester[] => {
   const stored = getLocal<AcademicSemester[]>(KEYS.SEMESTERS, []);
   if (stored.length === 0) return [INITIAL_SEMESTER_6];
-  return stored.some((semester) => semester.semesterNumber === 6)
-    ? stored
-    : [...stored, INITIAL_SEMESTER_6];
+  const updated = stored.map((semester) =>
+    semester.semesterNumber === 5 && isLegacySemesterId(semester.id)
+      ? { ...semester, isActive: false }
+      : semester
+  );
+  return updated.some((semester) => semester.semesterNumber === 6)
+    ? updated
+    : [...updated, INITIAL_SEMESTER_6];
 };
 
 const getInitialSubjects = (): AcademicSubject[] => {
   const stored = getLocal<AcademicSubject[]>(KEYS.SUBJECTS, []);
   if (stored.length === 0) return INITIAL_SEMESTER_6_SUBJECTS;
-  const existingNames = new Set(stored.map((subject) => subject.name.toLowerCase()));
+  const updated = stored.map((subject) =>
+    isLegacySeedSubject(subject) ? { ...subject, isArchived: true } : subject
+  );
+  const existingNames = new Set(updated.map((subject) => subject.name.toLowerCase()));
   const missingDefaults = INITIAL_SEMESTER_6_SUBJECTS.filter(
     (subject) => !existingNames.has(subject.name.toLowerCase())
   );
-  return [...stored, ...missingDefaults];
+  return [...updated, ...missingDefaults];
+};
+
+const getInitialAcademicSettings = (): AcademicSettings => {
+  const stored = getLocal<AcademicSettings>(KEYS.SETTINGS, DEFAULT_ACADEMIC_SETTINGS);
+  if (!isLegacySemesterId(stored.semesterId)) return stored;
+  const semester6 = getInitialSemesters().find((semester) => semester.semesterNumber === 6);
+  return { ...stored, semesterId: semester6?.id || INITIAL_SEMESTER_6.id };
 };
 
 export const getTodayDateStr = (): string => {
@@ -265,9 +298,7 @@ export const AcademicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [attendance, setAttendance] = useState<AcademicAttendanceRecord[]>(() =>
     getLocal(KEYS.ATTENDANCE, [])
   );
-  const [settings, setSettings] = useState<AcademicSettings>(() =>
-    getLocal(KEYS.SETTINGS, DEFAULT_ACADEMIC_SETTINGS)
-  );
+  const [settings, setSettings] = useState<AcademicSettings>(getInitialAcademicSettings);
   const [notifications, setNotifications] = useState<AcademicNotification[]>(() =>
     getLocal(KEYS.NOTIFICATIONS, [])
   );
