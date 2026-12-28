@@ -123,7 +123,7 @@ export const AddEditSubjectModal: React.FC<AddEditSubjectModalProps> = ({
                 <Sparkles size={16} className="text-violet-400" />
               </h2>
               <p className="text-xs text-slate-400">
-                {subject ? 'Update curriculum specs and exam targets' : 'Configure 5th semester course'}
+                {subject ? 'Update curriculum specs and exam targets' : 'Configure 6th semester course'}
               </p>
             </div>
           </div>

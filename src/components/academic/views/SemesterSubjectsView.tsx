@@ -54,7 +54,7 @@ export const SemesterSubjectsView: React.FC<SemesterSubjectsViewProps> = ({
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
             <BookOpen className="text-violet-400" size={24} />
-            Semester 5 Subjects
+            Semester 6 Subjects
           </h1>
           <p className="text-xs sm:text-sm text-slate-400">
             Curriculum architecture, units, syllabus weightage, and targets
@@ -107,7 +107,7 @@ export const SemesterSubjectsView: React.FC<SemesterSubjectsViewProps> = ({
               ? `No subjects matching "${searchQuery}"`
               : showArchived
               ? 'No archived subjects.'
-              : 'Add your 5th semester subjects to get started.'}
+              : 'Add your 6th semester subjects to get started.'}
           </p>
         </div>
       ) : (

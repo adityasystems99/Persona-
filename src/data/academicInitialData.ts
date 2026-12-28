@@ -1,9 +1,9 @@
 import { AcademicSubject, AcademicSemester, AcademicSettings } from '../types/academic';
 
-export const INITIAL_SEMESTER_5: AcademicSemester = {
-  id: 'sem-5',
-  semesterNumber: 5,
-  title: 'Semester 5 — Academic Sprint',
+export const INITIAL_SEMESTER_6: AcademicSemester = {
+  id: 'sem-6',
+  semesterNumber: 6,
+  title: 'Semester 6 — Academic Sprint',
   startDate: new Date().toISOString().slice(0, 10),
   targetGpa: 9.0,
   isActive: true,
@@ -11,10 +11,10 @@ export const INITIAL_SEMESTER_5: AcademicSemester = {
   updatedAt: new Date().toISOString(),
 };
 
-export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
+export const INITIAL_SEMESTER_6_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   {
     id: 'sub-ai',
-    semesterId: 'sem-5',
+    semesterId: 'sem-6',
     code: 'AI',
     name: 'AI',
     credits: 4,
@@ -29,7 +29,7 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   },
   {
     id: 'sub-ml',
-    semesterId: 'sem-5',
+    semesterId: 'sem-6',
     code: 'ML',
     name: 'ML',
     credits: 4,
@@ -44,7 +44,7 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   },
   {
     id: 'sub-cloud',
-    semesterId: 'sem-5',
+    semesterId: 'sem-6',
     code: 'CLOUD',
     name: 'Cloud Computing',
     credits: 3,
@@ -59,7 +59,7 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   },
   {
     id: 'sub-uhv',
-    semesterId: 'sem-5',
+    semesterId: 'sem-6',
     code: 'UHV',
     name: 'UHV',
     credits: 3,
@@ -74,7 +74,7 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   },
   {
     id: 'sub-waste',
-    semesterId: 'sem-5',
+    semesterId: 'sem-6',
     code: 'WM',
     name: 'Waste Management',
     credits: 4,
@@ -89,7 +89,7 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   },
   {
     id: 'sub-adl',
-    semesterId: 'sem-5',
+    semesterId: 'sem-6',
     code: 'ADL',
     name: 'ADL Tasks',
     credits: 4,

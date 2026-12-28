@@ -235,7 +235,7 @@ export const AcademicAnalyticsView: React.FC = () => {
             Subject-wise Syllabus Completion (%)
           </h2>
           <p className="text-xs text-slate-400">
-            Comparative coverage across Semester 5 core engineering subjects
+              Comparative coverage across Semester 6 academic subjects
           </p>
         </div>
 

@@ -264,7 +264,7 @@ export const AcademicSettingsView: React.FC = () => {
             Curriculum Export & Portability
           </h2>
           <p className="text-xs text-slate-400">
-            Export a full JSON archive of your 5th semester subjects, units, notes, and attendance
+            Export a full JSON archive of your 6th semester subjects, units, notes, and attendance
           </p>
         </div>
 

@@ -34,13 +34,13 @@ import {
   AttendanceStatus,
 } from '../types/academic';
 import {
-  INITIAL_SEMESTER_5,
-  INITIAL_SEMESTER_5_SUBJECTS,
+  INITIAL_SEMESTER_6,
+  INITIAL_SEMESTER_6_SUBJECTS,
   DEFAULT_ACADEMIC_SETTINGS,
 } from '../data/academicInitialData';
 import {
   fetchFullAcademicData,
-  ensureSemester5SeededInCloud,
+  ensureSemester6SeededInCloud,
   syncSubjectToCloud,
   deleteSubjectFromCloud,
   syncUnitToCloud,
@@ -97,6 +97,24 @@ const setLocal = <T,>(key: string, val: T): void => {
   } catch (e) {
     console.warn(`Error writing ${key} to localStorage:`, e);
   }
+};
+
+const getInitialSemesters = (): AcademicSemester[] => {
+  const stored = getLocal<AcademicSemester[]>(KEYS.SEMESTERS, []);
+  if (stored.length === 0) return [INITIAL_SEMESTER_6];
+  return stored.some((semester) => semester.semesterNumber === 6)
+    ? stored
+    : [...stored, INITIAL_SEMESTER_6];
+};
+
+const getInitialSubjects = (): AcademicSubject[] => {
+  const stored = getLocal<AcademicSubject[]>(KEYS.SUBJECTS, []);
+  if (stored.length === 0) return INITIAL_SEMESTER_6_SUBJECTS;
+  const existingNames = new Set(stored.map((subject) => subject.name.toLowerCase()));
+  const missingDefaults = INITIAL_SEMESTER_6_SUBJECTS.filter(
+    (subject) => !existingNames.has(subject.name.toLowerCase())
+  );
+  return [...stored, ...missingDefaults];
 };
 
 export const getTodayDateStr = (): string => {
@@ -227,12 +245,8 @@ const AcademicContext = createContext<AcademicContextType | undefined>(undefined
 
 export const AcademicProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Local state initialized with fallback / local storage
-  const [semesters, setSemesters] = useState<AcademicSemester[]>(() =>
-    getLocal(KEYS.SEMESTERS, [INITIAL_SEMESTER_5])
-  );
-  const [subjects, setSubjects] = useState<AcademicSubject[]>(() =>
-    getLocal(KEYS.SUBJECTS, INITIAL_SEMESTER_5_SUBJECTS)
-  );
+  const [semesters, setSemesters] = useState<AcademicSemester[]>(getInitialSemesters);
+  const [subjects, setSubjects] = useState<AcademicSubject[]>(getInitialSubjects);
   const [tasks, setTasks] = useState<AcademicTask[]>(() => getLocal(KEYS.TASKS, []));
   const [studySessions, setStudySessions] = useState<AcademicStudySession[]>(() =>
     getLocal(KEYS.SESSIONS, [])
@@ -284,7 +298,7 @@ export const AcademicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const loadCloudAcademicData = useCallback(async (user: User) => {
     setIsLoading(true);
     try {
-      await ensureSemester5SeededInCloud(user.id);
+      await ensureSemester6SeededInCloud(user.id);
       const data = await fetchFullAcademicData(user.id);
       if (data) {
         if (data.semesters.length > 0) setSemesters(data.semesters);

@@ -69,7 +69,7 @@ export const AcademicDashboardView: React.FC<AcademicDashboardViewProps> = ({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-mono uppercase tracking-wider">
               <Sparkles size={12} className="text-violet-400" />
-              Semester 5 Engineering Sprint
+              Semester 6 Engineering Sprint
               {isCloudConnected && (
                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-1" title="Connected to Supabase" />
               )}
@@ -247,13 +247,13 @@ export const AcademicDashboardView: React.FC<AcademicDashboardViewProps> = ({
         </div>
       </div>
 
-      {/* Semester 5 Subject Matrix */}
+      {/* Semester 6 Subject Matrix */}
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <BookOpen size={18} className="text-violet-400" />
-              Semester 5 Subjects ({activeSubjects.length})
+              Semester 6 Subjects ({activeSubjects.length})
             </h2>
             <p className="text-xs text-slate-400">
               Dynamic courses loaded from Supabase live schema
@@ -272,7 +272,7 @@ export const AcademicDashboardView: React.FC<AcademicDashboardViewProps> = ({
             <BookOpen size={32} className="mx-auto text-violet-400 opacity-60" />
             <h3 className="text-base font-bold text-white">No Subjects Configured</h3>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              Add your 5th semester engineering subjects to start tracking topics, notes, and attendance.
+              Add your 6th semester subjects to start tracking topics, notes, and attendance.
             </p>
             <button
               onClick={onOpenAddSubject}

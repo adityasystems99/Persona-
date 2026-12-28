@@ -15,7 +15,7 @@ import {
   AcademicSettings,
   AcademicNotification,
 } from '../types/academic';
-import { INITIAL_SEMESTER_5, INITIAL_SEMESTER_5_SUBJECTS, DEFAULT_ACADEMIC_SETTINGS } from '../data/academicInitialData';
+import { INITIAL_SEMESTER_6, INITIAL_SEMESTER_6_SUBJECTS, DEFAULT_ACADEMIC_SETTINGS } from '../data/academicInitialData';
 
 // ==============================================================================
 // Serialization Mappers
@@ -446,55 +446,52 @@ export const fetchAllAcademicDataFromCloud = async (userId: string) => {
 
 export const fetchFullAcademicData = fetchAllAcademicDataFromCloud;
 
-// Idempotent Seeding for Semester 5
-export const ensureSemester5SeededInCloud = async (userId: string) => {
+// Idempotent, non-destructive seeding for Semester 6.
+export const ensureSemester6SeededInCloud = async (userId: string) => {
   if (!supabase) return;
 
   try {
-    // Check if user has subjects
-    const { count } = await supabase
-      .from('academic_subjects')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', userId);
+    const semId = `${userId}_sem_6`;
+    const { error: semesterError } = await supabase.from('academic_semesters').upsert({
+      id: semId,
+      user_id: userId,
+      semester_number: 6,
+      title: INITIAL_SEMESTER_6.title,
+      is_active: true,
+    }, { onConflict: 'id', ignoreDuplicates: true });
+    if (semesterError) throw semesterError;
 
-    if (count === 0) {
-      // 1. Seed Semester 5
-      const semId = `${userId}_sem_5`;
-      await supabase.from('academic_semesters').upsert({
-        id: semId,
-        user_id: userId,
-        semester_number: 5,
-        title: 'Semester 5 — Academic Sprint',
-        is_active: true,
-      });
-
-      // 2. Seed the 6 subjects
-      for (const sub of INITIAL_SEMESTER_5_SUBJECTS) {
-        await supabase.from('academic_subjects').upsert({
-          id: `${userId}_${sub.id}`,
-          user_id: userId,
-          semester_id: semId,
-          code: sub.code,
-          name: sub.name,
-          credits: sub.credits,
-          description: sub.description,
-          color: sub.color,
-          target_score: sub.targetScore,
-          order_index: sub.orderIndex,
-        });
-      }
-
-      // 3. Seed Settings
-      await supabase.from('academic_settings').upsert({
+    const { data: existingSubjects, error: subjectError } = await supabase
+      .from('academic_subjects').select('name, code').eq('user_id', userId);
+    if (subjectError) throw subjectError;
+    const existingNames = new Set((existingSubjects || []).map((subject) => subject.name.toLowerCase()));
+    const missingSubjects = INITIAL_SEMESTER_6_SUBJECTS.filter((subject) => !existingNames.has(subject.name.toLowerCase()));
+    if (missingSubjects.length > 0) {
+      const { error } = await supabase.from('academic_subjects').insert(missingSubjects.map((sub) => ({
+        id: `${userId}_${sub.id}`,
         user_id: userId,
         semester_id: semId,
-        minimum_attendance_threshold: 75,
-        daily_study_target_minutes: 180,
-        reminders_enabled: true,
-      });
+        code: sub.code,
+        name: sub.name,
+        credits: sub.credits,
+        description: sub.description,
+        color: sub.color,
+        target_score: sub.targetScore,
+        order_index: sub.orderIndex,
+      })));
+      if (error) throw error;
     }
+
+    const { error: settingsError } = await supabase.from('academic_settings').upsert({
+      user_id: userId,
+      semester_id: semId,
+      minimum_attendance_threshold: 75,
+      daily_study_target_minutes: 180,
+      reminders_enabled: true,
+    }, { onConflict: 'user_id', ignoreDuplicates: true });
+    if (settingsError) throw settingsError;
   } catch (err) {
-    console.error('Failed to run idempotent Semester 5 seed in Supabase:', err);
+    console.error('Failed to run idempotent Semester 6 seed in Supabase:', err);
   }
 };
 
