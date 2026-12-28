@@ -17,6 +17,7 @@ import {
   FileSearch,
   Trophy,
   Video,
+  ListChecks,
 } from 'lucide-react';
 import { useDSA } from '../../context/DSAContext';
 import { ActiveTab } from '../../types/dsa';
@@ -91,6 +92,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'STL Arena',
       icon: <Timer size={20} />,
       badge: stlState.isCompleted ? '✓' : '30m',
+    },
+    {
+      id: 'daily-dsa-log',
+      label: 'Daily DSA Log',
+      icon: <ListChecks size={20} />,
     },
     {
       id: 'question-bank',

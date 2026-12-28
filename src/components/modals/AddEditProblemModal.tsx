@@ -2,31 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { X, Code2, Link2, Clock, CheckCircle } from 'lucide-react';
 import { useDSA } from '../../context/DSAContext';
 import { Problem, Difficulty, Platform, ProblemStatus } from '../../types/dsa';
+import { DSA_TOPIC_CATALOG } from '../../data/dsaTopics';
 
 interface AddEditProblemModalProps {
   isOpen: boolean;
   onClose: () => void;
   editingProblem?: Problem | null;
 }
-
-const TOPIC_PRESETS = [
-  'Arrays & Hashing',
-  'Two Pointers',
-  'Sliding Window',
-  'Stack',
-  'Binary Search',
-  'Linked List',
-  'Trees & BST',
-  'Heap / Priority Queue',
-  'Backtracking',
-  'Graphs',
-  'Dynamic Programming',
-  'Greedy',
-  'Bit Manipulation',
-  'Trie',
-  'Intervals',
-  'Math & Geometry',
-];
 
 export const AddEditProblemModal: React.FC<AddEditProblemModalProps> = ({
   isOpen,
@@ -36,7 +18,7 @@ export const AddEditProblemModal: React.FC<AddEditProblemModalProps> = ({
   const { addProblem, updateProblem } = useDSA();
 
   const [title, setTitle] = useState('');
-  const [topic, setTopic] = useState('Arrays & Hashing');
+  const [topic, setTopic] = useState<string>(DSA_TOPIC_CATALOG[0]);
   const [subtopic, setSubtopic] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('Easy');
   const [platform, setPlatform] = useState<Platform>('LeetCode');
@@ -68,7 +50,7 @@ export const AddEditProblemModal: React.FC<AddEditProblemModalProps> = ({
       setInTodayPlan(editingProblem.inTodayPlan ?? true);
     } else {
       setTitle('');
-      setTopic('Arrays & Hashing');
+      setTopic(DSA_TOPIC_CATALOG[0]);
       setSubtopic('');
       setDifficulty('Easy');
       setPlatform('LeetCode');
@@ -172,7 +154,7 @@ export const AddEditProblemModal: React.FC<AddEditProblemModalProps> = ({
                 onChange={(e) => setTopic(e.target.value)}
                 className="w-full text-xs bg-[#080918] border border-violet-500/20 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-violet-400"
               >
-                {TOPIC_PRESETS.map((t) => (
+                {DSA_TOPIC_CATALOG.map((t) => (
                   <option key={t} value={t} className="bg-[#0e1028] text-white">
                     {t}
                   </option>

@@ -13,12 +13,12 @@ export const INITIAL_SEMESTER_5: AcademicSemester = {
 
 export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
   {
-    id: 'sub-daa',
+    id: 'sub-ai',
     semesterId: 'sem-5',
-    code: 'DAA',
-    name: 'Design and Analysis of Algorithms',
+    code: 'AI',
+    name: 'AI',
     credits: 4,
-    description: 'Algorithm design paradigms, asymptotic analysis, divide & conquer, greedy, dynamic programming, and graph algorithms.',
+    description: 'Artificial intelligence foundations and applied intelligent systems.',
     color: '#8b5cf6', // Violet
     targetScore: 90,
     isArchived: false,
@@ -28,12 +28,12 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: 'sub-cn',
+    id: 'sub-ml',
     semesterId: 'sem-5',
-    code: 'CN',
-    name: 'Computer Networks',
+    code: 'ML',
+    name: 'ML',
     credits: 4,
-    description: 'OSI/TCP-IP models, packet switching, data link protocols, routing algorithms, transport layer protocols, and socket programming.',
+    description: 'Machine learning methods, evaluation, and practical model building.',
     color: '#06b6d4', // Cyan
     targetScore: 85,
     isArchived: false,
@@ -43,12 +43,12 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: 'sub-se',
+    id: 'sub-cloud',
     semesterId: 'sem-5',
-    code: 'SE',
-    name: 'Software Engineering',
+    code: 'CLOUD',
+    name: 'Cloud Computing',
     credits: 3,
-    description: 'SDLC methodologies, Agile, requirements engineering, architectural design, software testing, QA, and maintenance.',
+    description: 'Cloud infrastructure, distributed services, deployment, and operations.',
     color: '#10b981', // Emerald
     targetScore: 85,
     isArchived: false,
@@ -58,12 +58,12 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: 'sub-ee',
+    id: 'sub-uhv',
     semesterId: 'sem-5',
-    code: 'EE',
-    name: 'Engineering Economics',
+    code: 'UHV',
+    name: 'UHV',
     credits: 3,
-    description: 'Cost estimation, interest formulas, cash-flow diagrams, present worth analysis, depreciation, and financial feasibility.',
+    description: 'Universal Human Values and ethical professional practice.',
     color: '#f59e0b', // Amber
     targetScore: 85,
     isArchived: false,
@@ -73,12 +73,12 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: 'sub-dos',
+    id: 'sub-waste',
     semesterId: 'sem-5',
-    code: 'DOS',
-    name: 'Distributed Operating Systems',
+    code: 'WM',
+    name: 'Waste Management',
     credits: 4,
-    description: 'Distributed synchronization, logical clocks, mutual exclusion, election algorithms, deadlock handling, RPC, and distributed file systems.',
+    description: 'Waste reduction, handling, treatment, recycling, and sustainability.',
     color: '#ec4899', // Pink / Fuchsia
     targetScore: 85,
     isArchived: false,
@@ -88,12 +88,12 @@ export const INITIAL_SEMESTER_5_SUBJECTS: Omit<AcademicSubject, 'userId'>[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: 'sub-dmdw',
+    id: 'sub-adl',
     semesterId: 'sem-5',
-    code: 'DMDW',
-    name: 'Data Mining and Data Warehousing',
+    code: 'ADL',
+    name: 'ADL Tasks',
     credits: 4,
-    description: 'Data warehousing architectures, OLAP cubes, association rule mining, classification, clustering algorithms, and web mining.',
+    description: 'Applied development and learning tasks for the current academic sprint.',
     color: '#3b82f6', // Blue
     targetScore: 85,
     isArchived: false,

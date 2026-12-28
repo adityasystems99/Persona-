@@ -354,6 +354,7 @@ export type ActiveTab =
   | 'daily-plan'
   | 'question-bank'
   | 'stl-practice'
+  | 'daily-dsa-log'
   | 'revision-queue'
   | 'weakness-map'
   | 'focus-mode'

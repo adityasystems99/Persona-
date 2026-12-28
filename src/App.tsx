@@ -26,6 +26,8 @@ import { AuthModal } from './components/modals/AuthModal';
 import { Problem } from './types/dsa';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { LampThemeModal } from './components/modals/LampThemeModal';
+import { PracticeLogProvider } from './context/PracticeLogContext';
+import { DailyDSAPracticeView } from './components/views/DailyDSAPracticeView';
 
 const MainApp: React.FC = () => {
   const { activeTab, setActiveTab, authModalOpen, setAuthModalOpen } = useDSA();
@@ -117,6 +119,8 @@ const MainApp: React.FC = () => {
         );
       case 'stl-practice':
         return <STLPracticeView />;
+      case 'daily-dsa-log':
+        return <DailyDSAPracticeView />;
       case 'revision-queue':
         return (
           <RevisionQueueView
@@ -240,7 +244,9 @@ export function App() {
       <DSAProvider>
         <PlacementProvider>
           <AcademicProvider>
-            <MainApp />
+            <PracticeLogProvider>
+              <MainApp />
+            </PracticeLogProvider>
           </AcademicProvider>
         </PlacementProvider>
       </DSAProvider>
